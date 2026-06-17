@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Finer Deets — Mike Atchison Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --ink:   #423c33;
+  --sage:  #8d9386;
+  --sand:  #d0c7b4;
+  --shell: #eae8e1;
+  --mist:  #f0efea;
+  --cream: #f5f3ed;
+
+  --serif:   'Instrument Serif', Georgia, serif;
+  --heading: 'Libre Franklin', system-ui, sans-serif;
+  --sans:    'Inter', system-ui, sans-serif;
+  --mono:    'Cousine', monospace;
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FORM
+═══════════════════════════════════════════════════════════════ */
+#form-view {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 100px;
+}
+
+/* Header */
+.form-header {
+  text-align: center;
+  padding: 52px 0 40px;
+  border-bottom: 1px solid var(--sand);
+  margin-bottom: 36px;
+}
+.form-header .eyebrow {
+  font-family: var(--heading);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+.form-header h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 3.25rem;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.form-header p {
+  font-size: 0.875rem;
+  color: var(--sage);
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Save indicator */
+#save-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  font-family: var(--heading);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  background: var(--mist);
+  border: 1px solid var(--sand);
+  border-radius: 2px;
+  padding: 7px 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#save-indicator.visible { opacity: 1; }
+
+/* Section cards */
+.form-section {
+  background: var(--mist);
+  border-top: 2px solid var(--sand);
+  border-radius: 0 0 2px 2px;
+  padding: 32px 36px 28px;
+  margin-bottom: 16px;
+}
+.section-eyebrow {
+  font-family: var(--heading);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 22px; }
+.field:last-child { margin-bottom: 0; }
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+label {
+  font-family: var(--heading);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+label .hint {
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sand);
+  margin-left: 3px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--sand);
+  background: transparent;
+  padding: 9px 2px;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.18s;
+  line-height: 1.5;
+}
+input[type="time"] { font-family: var(--mono); font-size: 0.875rem; }
+input:focus, textarea:focus { border-bottom-color: var(--sage); }
+input::placeholder, textarea::placeholder { color: var(--sand); font-weight: 300; }
+textarea { resize: vertical; min-height: 76px; }
+
+/* Radio pills */
+.radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.radio-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--sand);
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--ink);
+  transition: all 0.15s;
+  user-select: none;
+}
+.radio-pill:has(input:checked) {
+  border-color: var(--sage);
+  background: var(--shell);
+}
+.radio-pill input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+/* Sub-blocks */
+.sub-block {
+  background: var(--shell);
+  border-radius: 2px;
+  padding: 22px 24px 18px;
+  margin-bottom: 14px;
+}
+.sub-block-label {
+  font-family: var(--heading);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 18px;
+}
+
+/* Conditional visibility */
+.cond { display: none; }
+.cond.on { display: block; }
+
+/* Section divider */
+.hr { border: none; border-top: 1px solid var(--sand); margin: 24px 0; }
+
+/* Private notes warning */
+.private-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--shell);
+  border-left: 3px solid var(--ink);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 0 2px 2px 0;
+  font-size: 0.8125rem;
+  color: var(--sage);
+  line-height: 1.55;
+}
+.private-hint strong { color: var(--ink); }
+
+/* Generate button */
+.generate-btn {
+  width: 100%;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 18px;
+  font-family: var(--heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s;
+  border-radius: 2px;
+  margin-top: 24px;
+}
+.generate-btn:hover { background: #2c2820; }
+
+/* ══════════════════════════════════════════════════════════════
+   BRIEF VIEW — SCREEN
+═══════════════════════════════════════════════════════════════ */
+#brief-view { display: none; }
+
+.brief-actions {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn {
+  padding: 10px 20px;
+  font-family: var(--heading);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-dark { background: var(--ink); color: var(--cream); border: none; }
+.btn-dark:hover { background: #2c2820; }
+.btn-ghost { background: transparent; color: var(--sage); border: 1.5px solid var(--sand); }
+.btn-ghost:hover { border-color: var(--sage); color: var(--ink); }
+
+/* ── The Brief Document ───────────────────────────────────── */
+#brief-doc {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  background: white;
+  box-shadow: 0 4px 48px rgba(66,60,51,0.12);
+}
+
+/* Header */
+.b-header {
+  background: var(--ink);
+  padding: 36px 48px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.b-botanical {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.b-brand {
+  font-family: var(--heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 18px;
+}
+.b-names {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 4rem;
+  line-height: 0.95;
+  color: var(--cream);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.b-meta {
+  font-family: var(--heading);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+.b-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+.b-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.b-contact-role {
+  font-family: var(--heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.b-contact-num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--shell);
+}
+
+/* Section label */
+.b-label {
+  font-family: var(--heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.b-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--shell);
+}
+
+/* Two-column grid */
+.b-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  border-bottom: 1px solid var(--shell);
+}
+.b-col {
+  padding: 26px 48px;
+}
+.b-col:first-child {
+  border-right: 1px solid var(--shell);
+}
+
+/* Timeline */
+.tl-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0 10px;
+  margin-bottom: 13px;
+  align-items: start;
+}
+.tl-time {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--sage);
+  padding-top: 2px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.tl-event {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.tl-sub {
+  font-size: 0.6875rem;
+  font-weight: 300;
+  color: var(--sage);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Crew */
+.crew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.crew-role {
+  font-family: var(--heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 7px;
+}
+.crew-list { list-style: none; }
+.crew-list li {
+  font-size: 0.8125rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.crew-list li.top { font-weight: 600; }
+.crew-extra {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--shell);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Generic section */
+.b-section {
+  padding: 22px 48px;
+  border-bottom: 1px solid var(--shell);
+}
+.b-section:last-of-type { border-bottom: none; }
+
+/* Prep blocks */
+.prep-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.prep-block {
+  background: var(--mist);
+  padding: 14px 16px;
+  border-radius: 2px;
+}
+.prep-who {
+  font-family: var(--heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+.prep-time { font-family: var(--mono); font-size: 0.6875rem; color: var(--sage); margin-bottom: 4px; }
+.prep-loc { font-size: 0.8125rem; font-weight: 500; color: var(--ink); line-height: 1.4; margin-bottom: 5px; }
+.prep-note { font-size: 0.6875rem; font-weight: 300; color: var(--sage); line-height: 1.55; }
+
+/* Special shots */
+.shots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 24px; }
+.shot {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.shot-box {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--sage);
+  border-radius: 1px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.shot.priority .shot-box { border-color: var(--ink); border-width: 2px; }
+.shot.priority .shot-text { font-weight: 600; }
+
+/* Reception rows */
+.rec-row {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0 10px;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  align-items: start;
+}
+.rec-time { font-family: var(--mono); font-size: 0.625rem; font-weight: 700; color: var(--sage); padding-top: 2px; }
+.rec-event { color: var(--ink); line-height: 1.4; }
+
+/* Private notes */
+.b-private {
+  background: var(--ink);
+  padding: 22px 48px;
+}
+.b-private .b-label { color: var(--sage); }
+.b-private .b-label::after { background: rgba(141,147,134,0.25); }
+.private-text {
+  font-size: 0.8125rem;
+  color: var(--shell);
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PRINT
+═══════════════════════════════════════════════════════════════ */
+@media print {
+  body { background: white; }
+  #form-view, .brief-actions { display: none !important; }
+  #brief-view { display: block !important; }
+  #save-indicator { display: none !important; }
+
+  #brief-doc {
+    box-shadow: none;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  .b-header,
+  .b-private {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .b-section, .b-grid, .tl-item, .shot { page-break-inside: avoid; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .form-section { padding: 24px 20px 20px; }
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+  .form-header h1 { font-size: 2.5rem; }
+  .b-names { font-size: 2.75rem; }
+  .b-grid { grid-template-columns: 1fr; }
+  .b-col:first-child { border-right: none; border-bottom: 1px solid var(--shell); }
+  .b-col, .b-section, .b-header, .b-private { padding-left: 24px; padding-right: 24px; }
+  .crew-grid, .crew-extra, .shots-grid, .prep-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     FORM
+═══════════════════════════════════════════════════════════════ -->
+<div id="form-view">
+  <header class="form-header">
+    <p class="eyebrow">Mike Atchison Photography</p>
+    <h1>The Finer Deets</h1>
+    <p>Fill this in as thoroughly as you can — the more detail you give me, the better I can prepare for your day. Your answers are saved automatically as you go.</p>
+  </header>
+
+  <!-- 01 — THE BASICS -->
+  <div class="form-section">
+    <p class="section-eyebrow">01</p>
+    <h2 class="section-title">The Broad Strokes</h2>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="p1_name">Partner 1 — Preferred Name</label>
+        <input type="text" id="p1_name" placeholder="e.g. Jess">
+      </div>
+      <div class="field">
+        <label for="p2_name">Partner 2 — Preferred Name</label>
+        <input type="text" id="p2_name" placeholder="e.g. Michael">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label for="p1_mobile">Partner 1 — Mobile</label>
+        <input type="tel" id="p1_mobile" placeholder="04xx xxx xxx">
+      </div>
+      <div class="field">
+        <label for="p2_mobile">Partner 2 — Mobile</label>
+        <input type="tel" id="p2_mobile" placeholder="04xx xxx xxx">
+      </div>
+    </div>
+    <div class="row-3">
+      <div class="field">
+        <label for="wedding_date">Wedding Date</label>
+        <input type="date" id="wedding_date">
+      </div>
+      <div class="field">
+        <label for="hours_booked">Hours Booked</label>
+        <input type="number" id="hours_booked" placeholder="9" min="1" max="16">
+      </div>
+      <div class="field">
+        <label for="guest_count">Guest Count</label>
+        <input type="number" id="guest_count" placeholder="92" min="1">
+      </div>
+    </div>
+    <div class="field">
+      <label for="venue_name">Venue Name</label>
+      <input type="text" id="venue_name" placeholder="e.g. Mount Duneed Estate">
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label for="venue_contact_name">Venue Contact Name</label>
+        <input type="text" id="venue_contact_name" placeholder="e.g. Jacquie">
+      </div>
+      <div class="field">
+        <label for="venue_contact_phone">Venue Contact Phone</label>
+        <input type="tel" id="venue_contact_phone" placeholder="+61 3 xxxx xxxx">
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 — GETTING READY -->
+  <div class="form-section">
+    <p class="section-eyebrow">02</p>
+    <h2 class="section-title">Getting Ready</h2>
+
+    <div class="field">
+      <label>Prep coverage</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="prep_coverage" value="both" checked> Both partners</label>
+        <label class="radio-pill"><input type="radio" name="prep_coverage" value="p1_only"> Partner 1 only</label>
+        <label class="radio-pill"><input type="radio" name="prep_coverage" value="p2_only"> Partner 2 only</label>
+        <label class="radio-pill"><input type="radio" name="prep_coverage" value="none"> No prep photos</label>
+      </div>
+    </div>
+
+    <div id="prep_p1" class="cond on">
+      <div class="sub-block">
+        <p class="sub-block-label">Partner 1 — Getting Ready</p>
+        <div class="field">
+          <label for="p1_prep_location">Location</label>
+          <input type="text" id="p1_prep_location" placeholder="e.g. The Lighthouse, 3 Geelong Rd, Barwon Heads">
+        </div>
+        <div class="field">
+          <label for="p1_prep_time">Start time</label>
+          <input type="time" id="p1_prep_time" style="max-width:180px;">
+        </div>
+        <div class="field">
+          <label for="p1_prep_notes">Special requests <span class="hint">— optional</span></label>
+          <textarea id="p1_prep_notes" placeholder="e.g. Photo with Mum &amp; Dad before I leave, PJs shot, dress hanging up..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div id="prep_p2" class="cond on">
+      <div class="sub-block">
+        <p class="sub-block-label">Partner 2 — Getting Ready</p>
+        <div class="field">
+          <label for="p2_prep_location">Location</label>
+          <input type="text" id="p2_prep_location" placeholder="e.g. Banksia Apartment, 3 Geelong Rd, Barwon Heads">
+        </div>
+        <div class="field">
+          <label for="p2_prep_time">Start time</label>
+          <input type="time" id="p2_prep_time" style="max-width:180px;">
+        </div>
+        <div class="field">
+          <label for="p2_prep_notes">Special requests <span class="hint">— optional</span></label>
+          <textarea id="p2_prep_notes" placeholder="e.g. Parent photos, cheersing shot, fun getting ready pics..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="field">
+      <label>First look?</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="first_look" value="yes"> Hell yes!</label>
+        <label class="radio-pill"><input type="radio" name="first_look" value="no" checked> Nope, saving it</label>
+      </div>
+    </div>
+
+    <div id="first_look_wrap" class="cond">
+      <div class="row-2">
+        <div class="field">
+          <label for="first_look_time">Time</label>
+          <input type="time" id="first_look_time">
+        </div>
+        <div class="field">
+          <label for="first_look_location">Location / details</label>
+          <input type="text" id="first_look_location" placeholder="e.g. Airbnb Rooftop">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 — THE CREW -->
+  <div class="form-section">
+    <p class="section-eyebrow">03</p>
+    <h2 class="section-title">The "I Do" Crew</h2>
+
+    <div class="sub-block">
+      <p class="sub-block-label">Bridesmaids / Partner 1's crew</p>
+      <div class="field">
+        <label for="bridesmaids">Names <span class="hint">— one per line · add pronunciation in brackets if needed · put MOH/BM first</span></label>
+        <textarea id="bridesmaids" rows="5" placeholder="Sarah (doing MOH duties)&#10;Ashleigh&#10;Taylah&#10;Juaniki (pronounced won-knee-key)"></textarea>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <p class="sub-block-label">Groomsmen / Partner 2's crew</p>
+      <div class="field">
+        <label for="groomsmen">Names <span class="hint">— one per line · add role notes if needed · put Best Man first</span></label>
+        <textarea id="groomsmen" rows="5" placeholder="Derek (Best Man duties)&#10;Brenden&#10;Mark&#10;Tom&#10;Dan"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 — THE CEREMONY -->
+  <div class="form-section">
+    <p class="section-eyebrow">04</p>
+    <h2 class="section-title">The Ceremony</h2>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="ceremony_start">Ceremony start</label>
+        <input type="time" id="ceremony_start">
+      </div>
+      <div class="field">
+        <label for="ceremony_end">Ceremony end <span class="hint">approx</span></label>
+        <input type="time" id="ceremony_end">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="celebrant_name">Celebrant name</label>
+      <input type="text" id="celebrant_name" placeholder="e.g. Hayleigh">
+    </div>
+
+    <div class="field">
+      <label for="ceremony_shots">Special ceremony shots</label>
+      <textarea id="ceremony_shots" placeholder="e.g. Walking back down the aisle, signing the marriage cert, first kiss..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Whole group photo?</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="group_photo" value="yes" checked> Yes please</label>
+        <label class="radio-pill"><input type="radio" name="group_photo" value="no"> Not needed</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="wet_weather">Wet weather backup plan</label>
+      <textarea id="wet_weather" placeholder="e.g. Light rain → marquee. Pelting down → front vine room inside the venue."></textarea>
+    </div>
+  </div>
+
+  <!-- 05 — THE FAM -->
+  <div class="form-section">
+    <p class="section-eyebrow">05</p>
+    <h2 class="section-title">The Fam</h2>
+
+    <div class="field">
+      <label for="wranglers">Designated wrangler/s for family photos</label>
+      <input type="text" id="wranglers" placeholder="e.g. Ashleigh &amp; Taylah — cousins, know the family well">
+    </div>
+
+    <div class="field">
+      <label for="family_groups_time">Family photos start time <span class="hint">approx</span></label>
+      <input type="time" id="family_groups_time" style="max-width:180px;">
+    </div>
+
+    <div class="field">
+      <label for="priority_shots">Priority / time-sensitive family shots <span class="hint">— flag anyone leaving early</span></label>
+      <textarea id="priority_shots" placeholder="e.g. Val (Michael's nanna) — ceremony only, must get before she leaves&#10;Emma + Attie — ceremony only, attendance uncertain"></textarea>
+    </div>
+
+    <div class="private-hint">
+      <span>🔒</span>
+      <span><strong>Private notes below</strong> — this section appears on a separate dark panel on the cheat sheet, clearly marked for Mike's eyes only. Tell him anything sensitive here.</span>
+    </div>
+
+    <div class="field">
+      <label for="family_dynamics">Anything Mike should know <span class="hint">— family dynamics, health considerations, people to be mindful of</span></label>
+      <textarea id="family_dynamics" rows="5" placeholder="e.g. Mark is bringing his new partner — we'd prefer she's not in intimate family shots as we haven't met her yet.&#10;Emma's baby is in the NICU so her attendance is uncertain — please grab that shot early."></textarea>
+    </div>
+  </div>
+
+  <!-- 06 — THE RECEPTION -->
+  <div class="form-section">
+    <p class="section-eyebrow">06</p>
+    <h2 class="section-title">The Party</h2>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="reception_entrance_time">Wedding party entrance</label>
+        <input type="time" id="reception_entrance_time">
+      </div>
+      <div class="field">
+        <label for="coverage_end_time">Coverage ends</label>
+        <input type="time" id="coverage_end_time">
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="speeches_time">Speeches start</label>
+        <input type="time" id="speeches_time">
+      </div>
+      <div class="field">
+        <label for="speeches_notes">Who's speaking?</label>
+        <input type="text" id="speeches_notes" placeholder="e.g. FOB, FOG, bridesmaids, groomsmen">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>First dance?</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="first_dance" value="yes" checked> Yes</label>
+        <label class="radio-pill"><input type="radio" name="first_dance" value="no"> No</label>
+      </div>
+    </div>
+
+    <div id="first_dance_wrap" class="cond on">
+      <div class="row-2">
+        <div class="field">
+          <label for="first_dance_time">First dance time</label>
+          <input type="time" id="first_dance_time">
+        </div>
+        <div class="field">
+          <label for="first_dance_song">Song</label>
+          <input type="text" id="first_dance_song" placeholder="e.g. I Would Walk 500 Miles">
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Cake cut?</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="cake_cut" value="yes" checked> Yes</label>
+        <label class="radio-pill"><input type="radio" name="cake_cut" value="no"> No</label>
+      </div>
+    </div>
+
+    <div id="cake_cut_wrap" class="cond on">
+      <div class="field">
+        <label for="cake_cut_when">Cake cut — when / notes</label>
+        <input type="text" id="cake_cut_when" placeholder="e.g. As soon as we walk in / after mains...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="reception_other">Other key moments <span class="hint">— include times where possible</span></label>
+      <textarea id="reception_other" placeholder="e.g. 9:00pm — dessert station opens&#10;11:00pm — sparkler send-off&#10;11:30pm — Bride &amp; Groom depart"></textarea>
+    </div>
+  </div>
+
+  <!-- 07 — ANYTHING ELSE -->
+  <div class="form-section">
+    <p class="section-eyebrow">07</p>
+    <h2 class="section-title">Anything Else?</h2>
+
+    <div class="field">
+      <label for="anything_else">Final notes, details, or things I should know</label>
+      <textarea id="anything_else" rows="4" placeholder="Anything that doesn't fit above — surprise elements, special moments, things you're really looking forward to..."></textarea>
+    </div>
+  </div>
+
+  <button class="generate-btn" onclick="generateBrief()">Generate My Day Brief →</button>
+</div>
+
+<!-- Save indicator -->
+<div id="save-indicator">Saved</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     BRIEF VIEW
+═══════════════════════════════════════════════════════════════ -->
+<div id="brief-view">
+  <div class="brief-actions no-print">
+    <button class="btn btn-dark" onclick="printBrief()">Print Brief</button>
+    <button class="btn btn-ghost" id="copy-link-btn" onclick="copyShareURL()">Copy Share Link</button>
+    <button class="btn btn-ghost" onclick="backToForm()">← Edit</button>
+  </div>
+  <div id="brief-doc"></div>
+</div>
+
+<script>
+/* ────────────────────────────────────────────────────────────
+   TIME HELPERS
+──────────────────────────────────────────────────────────── */
+function fmt(t) {
+  if (!t) return null;
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'pm' : 'am';
+  const hr = h % 12 || 12;
+  return `${hr}:${String(m).padStart(2,'0')}${ampm}`;
+}
+
+function toMins(t) {
+  if (!t) return Infinity;
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function parseTimeFromLine(line) {
+  const match = line.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)/i);
+  if (!match) return null;
+  let h = parseInt(match[1]);
+  const m = match[2] ? parseInt(match[2]) : 0;
+  const ap = match[3].toLowerCase();
+  if (ap === 'pm' && h !== 12) h += 12;
+  if (ap === 'am' && h === 12) h = 0;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(s + 'T12:00:00');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+  const day = d.getDate();
+  const suf = [,'st','nd','rd'][day % 10] && day < 20 ? [,'st','nd','rd'][day % 10] : 'th';
+  return `${days[d.getDay()]} ${day}${suf} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/* ────────────────────────────────────────────────────────────
+   DATA
+──────────────────────────────────────────────────────────── */
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function r(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; }
+
+function getData() {
+  return {
+    p1_name: v('p1_name'), p2_name: v('p2_name'),
+    p1_mobile: v('p1_mobile'), p2_mobile: v('p2_mobile'),
+    wedding_date: v('wedding_date'), hours_booked: v('hours_booked'), guest_count: v('guest_count'),
+    venue_name: v('venue_name'), venue_contact_name: v('venue_contact_name'), venue_contact_phone: v('venue_contact_phone'),
+    prep_coverage: r('prep_coverage') || 'both',
+    p1_prep_location: v('p1_prep_location'), p1_prep_time: v('p1_prep_time'), p1_prep_notes: v('p1_prep_notes'),
+    p2_prep_location: v('p2_prep_location'), p2_prep_time: v('p2_prep_time'), p2_prep_notes: v('p2_prep_notes'),
+    first_look: r('first_look') || 'no', first_look_time: v('first_look_time'), first_look_location: v('first_look_location'),
+    bridesmaids: v('bridesmaids'), groomsmen: v('groomsmen'),
+    ceremony_start: v('ceremony_start'), ceremony_end: v('ceremony_end'),
+    celebrant_name: v('celebrant_name'), ceremony_shots: v('ceremony_shots'),
+    group_photo: r('group_photo') || 'yes', wet_weather: v('wet_weather'),
+    wranglers: v('wranglers'), family_groups_time: v('family_groups_time'),
+    priority_shots: v('priority_shots'), family_dynamics: v('family_dynamics'),
+    reception_entrance_time: v('reception_entrance_time'), coverage_end_time: v('coverage_end_time'),
+    speeches_time: v('speeches_time'), speeches_notes: v('speeches_notes'),
+    first_dance: r('first_dance') || 'yes', first_dance_time: v('first_dance_time'), first_dance_song: v('first_dance_song'),
+    cake_cut: r('cake_cut') || 'yes', cake_cut_when: v('cake_cut_when'),
+    reception_other: v('reception_other'), anything_else: v('anything_else'),
+  };
+}
+
+function setData(d) {
+  const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.value = val; };
+  const setR = (name, val) => { const el = document.querySelector(`input[name="${name}"][value="${val}"]`); if (el) el.checked = true; };
+
+  for (const [k, val] of Object.entries(d)) set(k, val);
+  ['prep_coverage','first_look','group_photo','first_dance','cake_cut'].forEach(n => { if (d[n]) setR(n, d[n]); });
+  updateConditionals();
+}
+
+/* ────────────────────────────────────────────────────────────
+   CONDITIONALS
+──────────────────────────────────────────────────────────── */
+function on(id, condition) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('on', condition);
+}
+
+function updateConditionals() {
+  const prep = r('prep_coverage') || 'both';
+  const fl   = r('first_look') === 'yes';
+  const fd   = r('first_dance') !== 'no';
+  const cc   = r('cake_cut') !== 'no';
+
+  on('prep_p1', prep === 'both' || prep === 'p1_only');
+  on('prep_p2', prep === 'both' || prep === 'p2_only');
+  on('first_look_wrap', fl);
+  on('first_dance_wrap', fd);
+  on('cake_cut_wrap', cc);
+}
+
+/* ────────────────────────────────────────────────────────────
+   TIMELINE
+──────────────────────────────────────────────────────────── */
+function buildTimeline(d) {
+  const items = [];
+  const add = (time, event, sub) => {
+    if (time) items.push({ time, mins: toMins(time), event, sub: sub || '' });
+  };
+
+  const prep = d.prep_coverage;
+  if ((prep === 'both' || prep === 'p1_only') && d.p1_prep_time)
+    add(d.p1_prep_time, `${d.p1_name || 'Partner 1'} prep`, d.p1_prep_location || '');
+  if ((prep === 'both' || prep === 'p2_only') && d.p2_prep_time)
+    add(d.p2_prep_time, `${d.p2_name || 'Partner 2'} prep`, d.p2_prep_location || '');
+  if (d.first_look === 'yes' && d.first_look_time)
+    add(d.first_look_time, 'First look', d.first_look_location || '');
+  if (d.ceremony_start)
+    add(d.ceremony_start, 'Ceremony begins', d.celebrant_name ? `Celebrant: ${d.celebrant_name}` : '');
+  if (d.ceremony_end)
+    add(d.ceremony_end, 'Ceremony ends', d.group_photo === 'yes' ? 'Group photo' : '');
+  if (d.family_groups_time)
+    add(d.family_groups_time, 'Family groups', d.wranglers ? `Wranglers: ${d.wranglers}` : '');
+  if (d.reception_entrance_time)
+    add(d.reception_entrance_time, 'Reception entrance', '');
+  if (d.speeches_time)
+    add(d.speeches_time, 'Speeches', d.speeches_notes || '');
+  if (d.first_dance === 'yes' && d.first_dance_time)
+    add(d.first_dance_time, 'First dance', d.first_dance_song ? `"${d.first_dance_song}"` : '');
+  if (d.coverage_end_time)
+    add(d.coverage_end_time, 'Coverage ends', '');
+
+  // Parse timed events from reception_other
+  if (d.reception_other) {
+    d.reception_other.split('\n').filter(Boolean).forEach(line => {
+      const t = parseTimeFromLine(line);
+      if (t) {
+        const label = line.replace(/^\s*\d{1,2}:?\d{0,2}\s*(am|pm)\s*[-—–:·]?\s*/i, '').trim();
+        add(t, label, '');
+      }
+    });
+  }
+
+  return items.sort((a, b) => a.mins - b.mins);
+}
+
+/* ────────────────────────────────────────────────────────────
+   BOTANICAL SVG
+──────────────────────────────────────────────────────────── */
+function botanical() {
+  return `<svg class="b-botanical" width="200" height="180" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M185 5 Q160 50 120 75 Q85 98 65 145" stroke="#f5f3ed" stroke-width="1.5" fill="none"/>
+    <path d="M175 2 Q185 35 165 62" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <path d="M198 18 Q178 52 148 72" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <path d="M120 75 Q102 55 108 28" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <path d="M120 75 Q146 56 162 38" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <path d="M85 115 Q68 95 74 68" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <path d="M85 115 Q105 94 132 88" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="108" cy="24" rx="6" ry="11" transform="rotate(-22 108 24)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="160" cy="36" rx="5.5" ry="10" transform="rotate(12 160 36)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="72" cy="62" rx="5" ry="9" transform="rotate(-38 72 62)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="135" cy="86" rx="5" ry="8.5" transform="rotate(28 135 86)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="71" cy="95" rx="4" ry="7.5" transform="rotate(-44 71 95)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+    <ellipse cx="100" cy="130" rx="4" ry="8" transform="rotate(-15 100 130)" stroke="#f5f3ed" stroke-width="1" fill="none"/>
+  </svg>`;
+}
+
+/* ────────────────────────────────────────────────────────────
+   HTML ESCAPE
+──────────────────────────────────────────────────────────── */
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ────────────────────────────────────────────────────────────
+   RENDER BRIEF
+──────────────────────────────────────────────────────────── */
+function renderBrief(d) {
+  const names = [d.p1_name, d.p2_name].filter(Boolean).join(' + ').toUpperCase() || 'NAME + NAME';
+  const timeline = buildTimeline(d);
+
+  const bm = d.bridesmaids ? d.bridesmaids.split('\n').map(s=>s.trim()).filter(Boolean) : [];
+  const gm = d.groomsmen   ? d.groomsmen.split('\n').map(s=>s.trim()).filter(Boolean)   : [];
+  const pshots   = d.priority_shots   ? d.priority_shots.split('\n').map(s=>s.trim()).filter(Boolean)   : [];
+  const cshots   = d.ceremony_shots   ? d.ceremony_shots.split('\n').map(s=>s.trim()).filter(Boolean)   : [];
+  const allShots = [...cshots, ...pshots];
+
+  const showP1 = d.prep_coverage === 'both' || d.prep_coverage === 'p1_only';
+  const showP2 = d.prep_coverage === 'both' || d.prep_coverage === 'p2_only';
+  const showPrep = d.prep_coverage !== 'none';
+
+  // Reception extra rows (untimed)
+  const recExtra = d.reception_other
+    ? d.reception_other.split('\n').filter(Boolean).filter(l => !parseTimeFromLine(l))
+    : [];
+
+  let html = `
+  <div class="b-header">
+    ${botanical()}
+    <p class="b-brand">Mike Atchison Photography — Wedding Day Brief</p>
+    <h1 class="b-names">${esc(names)}</h1>
+    <p class="b-meta">
+      ${d.wedding_date ? esc(fmtDate(d.wedding_date)) : ''}${d.venue_name ? ` &nbsp;·&nbsp; ${esc(d.venue_name)}` : ''}${d.guest_count ? ` &nbsp;·&nbsp; ${esc(d.guest_count)} guests` : ''}${d.hours_booked ? ` &nbsp;·&nbsp; ${esc(d.hours_booked)} hrs` : ''}
+    </p>
+    <div class="b-contacts">
+      ${d.p1_name && d.p1_mobile ? `<div class="b-contact"><span class="b-contact-role">${esc(d.p1_name)}</span><span class="b-contact-num">${esc(d.p1_mobile)}</span></div>` : ''}
+      ${d.p2_name && d.p2_mobile ? `<div class="b-contact"><span class="b-contact-role">${esc(d.p2_name)}</span><span class="b-contact-num">${esc(d.p2_mobile)}</span></div>` : ''}
+      ${d.venue_contact_name && d.venue_contact_phone ? `<div class="b-contact"><span class="b-contact-role">Venue — ${esc(d.venue_contact_name)}</span><span class="b-contact-num">${esc(d.venue_contact_phone)}</span></div>` : ''}
+    </div>
+  </div>
+
+  <div class="b-grid">
+    <!-- TIMELINE -->
+    <div class="b-col">
+      <p class="b-label">Timeline</p>
+      ${timeline.length ? timeline.map(i=>`
+      <div class="tl-item">
+        <span class="tl-time">${fmt(i.time)}</span>
+        <div><div class="tl-event">${esc(i.event)}</div>${i.sub ? `<div class="tl-sub">${esc(i.sub)}</div>` : ''}</div>
+      </div>`).join('') : '<p style="font-size:0.8125rem;color:var(--sand);">No times entered yet</p>'}
+    </div>
+
+    <!-- THE CREW -->
+    <div class="b-col">
+      <p class="b-label">The Crew</p>
+      <div class="crew-grid">
+        ${bm.length ? `<div>
+          <p class="crew-role">Bridesmaids</p>
+          <ul class="crew-list">${bm.map((n,i)=>`<li class="${i===0?'top':''}">${esc(n)}</li>`).join('')}</ul>
+        </div>` : ''}
+        ${gm.length ? `<div>
+          <p class="crew-role">Groomsmen</p>
+          <ul class="crew-list">${gm.map((n,i)=>`<li class="${i===0?'top':''}">${esc(n)}</li>`).join('')}</ul>
+        </div>` : ''}
+      </div>
+      ${d.wranglers || d.celebrant_name ? `<div class="crew-extra">
+        ${d.celebrant_name ? `<div><p class="crew-role">Celebrant</p><p style="font-size:0.8125rem;">${esc(d.celebrant_name)}</p></div>` : ''}
+        ${d.wranglers ? `<div><p class="crew-role">Wranglers</p><p style="font-size:0.8125rem;">${esc(d.wranglers)}</p></div>` : ''}
+      </div>` : ''}
+    </div>
+  </div>`;
+
+  // PREP
+  if (showPrep && (showP1 || showP2)) {
+    html += `<div class="b-section">
+      <p class="b-label">Getting Ready</p>
+      <div class="prep-row">
+        ${showP1 && (d.p1_prep_location || d.p1_prep_notes) ? `
+        <div class="prep-block">
+          <p class="prep-who">${d.p1_name || 'Partner 1'}</p>
+          ${d.p1_prep_time ? `<p class="prep-time">${fmt(d.p1_prep_time)}</p>` : ''}
+          ${d.p1_prep_location ? `<p class="prep-loc">${esc(d.p1_prep_location)}</p>` : ''}
+          ${d.p1_prep_notes ? `<p class="prep-note">${esc(d.p1_prep_notes)}</p>` : ''}
+        </div>` : ''}
+        ${showP2 && (d.p2_prep_location || d.p2_prep_notes) ? `
+        <div class="prep-block">
+          <p class="prep-who">${d.p2_name || 'Partner 2'}</p>
+          ${d.p2_prep_time ? `<p class="prep-time">${fmt(d.p2_prep_time)}</p>` : ''}
+          ${d.p2_prep_location ? `<p class="prep-loc">${esc(d.p2_prep_location)}</p>` : ''}
+          ${d.p2_prep_notes ? `<p class="prep-note">${esc(d.p2_prep_notes)}</p>` : ''}
+        </div>` : ''}
+      </div>
+      ${d.first_look === 'yes' ? `
+      <p style="margin-top:12px;font-size:0.8125rem;color:var(--ink);">
+        <strong>First look</strong>${d.first_look_time ? ` — ${fmt(d.first_look_time)}` : ''}${d.first_look_location ? `, ${esc(d.first_look_location)}` : ''}
+      </p>` : ''}
+    </div>`;
+  }
+
+  // SPECIAL SHOTS
+  if (allShots.length) {
+    html += `<div class="b-section">
+      <p class="b-label">Special Shots</p>
+      <div class="shots-grid">
+        ${allShots.map(s => `
+        <div class="shot ${pshots.includes(s) ? 'priority' : ''}">
+          <div class="shot-box"></div>
+          <span class="shot-text">${esc(s)}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // RECEPTION
+  const hasRecContent = d.cake_cut === 'yes' || d.first_dance === 'yes' || recExtra.length;
+  if (hasRecContent) {
+    html += `<div class="b-section">
+      <p class="b-label">Reception</p>
+      ${d.cake_cut === 'yes' && d.cake_cut_when ? `
+      <div class="rec-row"><span class="rec-time">Cake</span><span class="rec-event">${esc(d.cake_cut_when)}</span></div>` : ''}
+      ${d.first_dance === 'yes' && d.first_dance_song ? `
+      <div class="rec-row"><span class="rec-time">1st dance</span><span class="rec-event">"${esc(d.first_dance_song)}"</span></div>` : ''}
+      ${recExtra.map(l=>`<div class="rec-row"><span class="rec-time"></span><span class="rec-event">${esc(l.trim())}</span></div>`).join('')}
+    </div>`;
+  }
+
+  // WET WEATHER
+  if (d.wet_weather) {
+    html += `<div class="b-section">
+      <p class="b-label">Wet Weather</p>
+      <p style="font-size:0.8125rem;color:var(--ink);line-height:1.65;">${esc(d.wet_weather)}</p>
+    </div>`;
+  }
+
+  // GENERAL NOTES
+  if (d.anything_else) {
+    html += `<div class="b-section">
+      <p class="b-label">Notes</p>
+      <p style="font-size:0.8125rem;color:var(--ink);line-height:1.7;white-space:pre-wrap;">${esc(d.anything_else)}</p>
+    </div>`;
+  }
+
+  // PRIVATE NOTES
+  if (d.family_dynamics) {
+    html += `<div class="b-private">
+      <p class="b-label">Private Notes</p>
+      <p class="private-text">${esc(d.family_dynamics)}</p>
+    </div>`;
+  }
+
+  return html;
+}
+
+/* ────────────────────────────────────────────────────────────
+   ACTIONS
+──────────────────────────────────────────────────────────── */
+function generateBrief() {
+  const d = getData();
+  save(d);
+  document.getElementById('brief-doc').innerHTML = renderBrief(d);
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('brief-view').style.display = 'block';
+  window.scrollTo(0, 0);
+  history.replaceState(null, '', '#' + encode(d));
+}
+
+function printBrief() { window.print(); }
+
+function backToForm() {
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('brief-view').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function copyShareURL() {
+  const d = getData();
+  const url = location.href.split('#')[0] + '#' + encode(d);
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('copy-link-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Link Copied ✓';
+    setTimeout(() => btn.textContent = orig, 2500);
+  });
+}
+
+/* ────────────────────────────────────────────────────────────
+   STORAGE & ENCODING
+──────────────────────────────────────────────────────────── */
+function encode(d) {
+  try { return btoa(encodeURIComponent(JSON.stringify(d))); } catch(e) { return ''; }
+}
+function decode(s) {
+  try { return JSON.parse(decodeURIComponent(atob(s))); } catch(e) { return null; }
+}
+function save(d) {
+  try { localStorage.setItem('map-finer-deets', JSON.stringify(d)); } catch(e) {}
+}
+function load() {
+  try { const r = localStorage.getItem('map-finer-deets'); return r ? JSON.parse(r) : null; } catch(e) { return null; }
+}
+
+let saveTimer;
+function flashSave() {
+  const el = document.getElementById('save-indicator');
+  el.classList.add('visible');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => el.classList.remove('visible'), 1800);
+}
+
+/* ────────────────────────────────────────────────────────────
+   INIT
+──────────────────────────────────────────────────────────── */
+function init() {
+  // Wire conditionals
+  document.querySelectorAll('input[type="radio"]').forEach(el => {
+    el.addEventListener('change', updateConditionals);
+  });
+
+  // Auto-save
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      save(getData());
+      flashSave();
+    });
+  });
+
+  // Load data: URL hash → localStorage
+  const hash = location.hash.slice(1);
+  const d = hash ? decode(hash) : load();
+  if (d) setData(d);
+  else updateConditionals();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
